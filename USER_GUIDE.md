@@ -123,8 +123,8 @@ sign-in system on purpose, since not every booking corresponds to a sign-in and 
 This mirrors the paper/Excel sheet the Estates team already used, but everyone fills it in
 together during the week instead of one person compiling it at the end.
 
-1. **Through the week (roughly Wednesday to Friday)**, any of the four Planned Works managers
-   (Arbaaz Nawab, Chris Vasta, Margarita Miller, Sarfraz Arfan) adds rows for the coming week as
+1. **Through the week (roughly Wednesday to Friday)**, any of the Planned Works managers
+   (Arbaaz Nawab, Chris Vasta, Graeme Semple, Jess Houghton, Margarita Miller, Sarfraz Arfan) adds rows for the coming week as
    work gets confirmed — company, description, building, date, who's in charge, and so on. Pick
    your name once at the top ("Entered by") and it's remembered on that browser.
 2. Opening a new week shows a **Review Last Week** panel at the top listing anything from the
@@ -146,7 +146,9 @@ is **not** pulled from the separate Weekly Rota tab, since the two serve differe
 
 Each engineer has one line manager who approves their overtime (Chris Vasta or Graeme Semple,
 Head of Estates; Sarfraz Arfan and Margarita Miller can additionally
-approve anyone, as a senior override — useful when the usual approver is away). Pick your name at
+approve anyone, as a senior override — useful when the usual approver is away). Jess Houghton
+(Estates Co-Ordinator) is a dashboard manager who can amend/delete records, use the Weekly Rota and
+manage contractor compliance, but has **no approval rights** and never appears in the Approvals list. Pick your name at
 the top of the Approvals tab to see only your own team's pending requests; approve or reject with
 your personal PIN. One approval is enough.
 
