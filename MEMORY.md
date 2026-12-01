@@ -1852,3 +1852,12 @@ today).
 - **Row actions**: Amend/Delete pass the row object into `setAmendOvertimeModal(row)`, and the modal sends `record._row` — no array-index use. Row `key` changed from index to `row._row` so React doesn't reuse rows wrongly when order flips.
 - **Untouched**: `lib/db.js`, API (still id-ascending), Approvals/Monthly Summary/other tabs, Excel export order.
 - Files: pages/dashboard.js. Verified by SWC parse only; no UI run (no test suite) — see TESTING.md style manual check: flip the select, Amend a row in each order.
+
+## 2026-12-01 — Jess Houghton (Estates Co-Ordinator) added as manager, no approval rights
+- **What**: `lib/config.js`: `'Jess Houghton'` added to `MANAGERS` and `PLANNED_WORKS_MANAGERS` (so she is also in `PLANNED_WORKS_PEOPLE`: "Entered by"/"Person in charge", and gets a tracker chip). NOT added to `APPROVERS`/`TEAMS`/`ENGINEERS`/`OVERRIDE_APPROVERS`/`CONTACTS`. `canApprove()` returns false for her (not override, no team). Docs: USER_GUIDE.md, PROJECT_EXPLANATION.txt.
+- **PIN**: she needs a `managers` row with NULL `manager_pin` (SQL given to user, not run). `getManagerPin` treats empty as falsy → MANAGER_PINS → `APPROVAL_PIN`; empty input never matches (null → 403, else string compare → 401). If `APPROVAL_PIN` unset in Vercel her actions return 403.
+- **Audit**: amend/delete/rota/compliance/shift routes only check `getManagerPin`; no hardcoded name lists. Dropdowns read `managersList` (DB), so she appears only after the row exists.
+- **Design**: reused existing config lists (no new constant) to match the Margarita precedent.
+
+## 2026-12-01 — Jess Houghton changes pushed
+- `npm run build` passed. Committed b5a3ec6 (config.js + USER_GUIDE.md) and pushed to origin main for Vercel deploy. PROJECT_EXPLANATION.txt is gitignored (local edit only). Still to do by owner: run the managers-table SQL, confirm `APPROVAL_PIN` in Vercel.
